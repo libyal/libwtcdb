@@ -78,7 +78,6 @@ int LLVMFuzzerTestOneInput(
 	 file_io_handle,
 	 NULL );
 
-on_error_libwtcdb_file_header:
 	libwtcdb_file_header_free(
 	 &file_header,
 	 NULL );

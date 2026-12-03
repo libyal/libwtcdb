@@ -47,6 +47,31 @@ uint8_t wtcdb_test_index_entry_data2[ 32 ] = {
 	0x2b, 0x0d, 0x06, 0xc0, 0x7b, 0x75, 0x1e, 0xa1, 0x02, 0x00, 0x00, 0x80, 0xff, 0xff, 0xff, 0xff,
 	0xff, 0xff, 0xff, 0xff, 0x17, 0x80, 0x67, 0x00, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff };
 
+/* Windows 8 index entry
+ */
+uint8_t wtcdb_test_index_entry_data3[ 56 ] = {
+	0x94, 0x53, 0xb1, 0x8f, 0xf9, 0x50, 0x45, 0x5c, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x95, 0x9c, 0x12, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 };
+
+/* Windows 10 index entry
+ */
+uint8_t wtcdb_test_index_entry_data4[ 64 ] = {
+	0x94, 0x53, 0xb1, 0x8f, 0xf9, 0x50, 0x45, 0x5c, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x95, 0x9c, 0x12, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 };
+
+/* Windows 11 index entry
+ */
+uint8_t wtcdb_test_index_entry_data5[ 72 ] = {
+	0x94, 0x53, 0xb1, 0x8f, 0xf9, 0x50, 0x45, 0x5c, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x95, 0x9c, 0x12, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 };
+
 #if defined( __GNUC__ ) && !defined( LIBWTCDB_DLL_IMPORT )
 
 /* Tests the libwtcdb_index_entry_initialize function
@@ -55,14 +80,14 @@ uint8_t wtcdb_test_index_entry_data2[ 32 ] = {
 int wtcdb_test_index_entry_initialize(
      void )
 {
-	libcerror_error_t *error          = NULL;
+	libcerror_error_t *error            = NULL;
 	libwtcdb_index_entry_t *index_entry = NULL;
-	int result                        = 0;
+	int result                          = 0;
 
 #if defined( HAVE_WTCDB_TEST_MEMORY )
-	int number_of_malloc_fail_tests   = 1;
-	int number_of_memset_fail_tests   = 1;
-	int test_number                   = 0;
+	int number_of_malloc_fail_tests     = 1;
+	int number_of_memset_fail_tests     = 1;
+	int test_number                     = 0;
 #endif
 
 	/* Test regular cases
@@ -358,6 +383,63 @@ int wtcdb_test_index_entry_read_data(
 	          io_handle,
 	          wtcdb_test_index_entry_data1,
 	          32,
+	          &error );
+
+	WTCDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	WTCDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	io_handle->file_type      = LIBWTCDB_FILE_TYPE_INDEX_V30;
+	io_handle->format_version = 30;
+
+	result = libwtcdb_index_entry_read_data(
+	          index_entry,
+	          io_handle,
+	          wtcdb_test_index_entry_data3,
+	          56,
+	          &error );
+
+	WTCDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	WTCDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	io_handle->file_type      = LIBWTCDB_FILE_TYPE_INDEX_V30;
+	io_handle->format_version = 31;
+
+	result = libwtcdb_index_entry_read_data(
+	          index_entry,
+	          io_handle,
+	          wtcdb_test_index_entry_data4,
+	          64,
+	          &error );
+
+	WTCDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	WTCDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	io_handle->file_type      = LIBWTCDB_FILE_TYPE_INDEX_V30;
+	io_handle->format_version = 32;
+
+	result = libwtcdb_index_entry_read_data(
+	          index_entry,
+	          io_handle,
+	          wtcdb_test_index_entry_data5,
+	          72,
 	          &error );
 
 	WTCDB_TEST_ASSERT_EQUAL_INT(
@@ -840,6 +922,169 @@ int wtcdb_test_index_entry_read_file_io_handle(
 	 "error",
 	 error );
 
+	/* Initialize file IO handle
+	 */
+	result = wtcdb_test_open_file_io_handle(
+	          &file_io_handle,
+	          wtcdb_test_index_entry_data3,
+	          56,
+	          &error );
+
+	WTCDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	WTCDB_TEST_ASSERT_IS_NOT_NULL(
+	 "file_io_handle",
+	 file_io_handle );
+
+	WTCDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test regular cases
+	 */
+	io_handle->file_type      = LIBWTCDB_FILE_TYPE_INDEX_V30;
+	io_handle->format_version = 30;
+
+	result = libwtcdb_index_entry_read_file_io_handle(
+	          index_entry,
+	          io_handle,
+	          file_io_handle,
+	          0,
+	          &error );
+
+	WTCDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	WTCDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Clean up file IO handle
+	 */
+	result = wtcdb_test_close_file_io_handle(
+	          &file_io_handle,
+	          &error );
+
+	WTCDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	WTCDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test Windows 10 index entry (v31)
+	 */
+	result = wtcdb_test_open_file_io_handle(
+	          &file_io_handle,
+	          wtcdb_test_index_entry_data4,
+	          64,
+	          &error );
+
+	WTCDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	WTCDB_TEST_ASSERT_IS_NOT_NULL(
+	 "file_io_handle",
+	 file_io_handle );
+
+	WTCDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	io_handle->file_type      = LIBWTCDB_FILE_TYPE_INDEX_V30;
+	io_handle->format_version = 31;
+
+	result = libwtcdb_index_entry_read_file_io_handle(
+	          index_entry,
+	          io_handle,
+	          file_io_handle,
+	          0,
+	          &error );
+
+	WTCDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	WTCDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = wtcdb_test_close_file_io_handle(
+	          &file_io_handle,
+	          &error );
+
+	WTCDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	WTCDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test Windows 11 index entry (v32)
+	 */
+	result = wtcdb_test_open_file_io_handle(
+	          &file_io_handle,
+	          wtcdb_test_index_entry_data5,
+	          72,
+	          &error );
+
+	WTCDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	WTCDB_TEST_ASSERT_IS_NOT_NULL(
+	 "file_io_handle",
+	 file_io_handle );
+
+	WTCDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	io_handle->file_type      = LIBWTCDB_FILE_TYPE_INDEX_V30;
+	io_handle->format_version = 32;
+
+	result = libwtcdb_index_entry_read_file_io_handle(
+	          index_entry,
+	          io_handle,
+	          file_io_handle,
+	          0,
+	          &error );
+
+	WTCDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	WTCDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = wtcdb_test_close_file_io_handle(
+	          &file_io_handle,
+	          &error );
+
+	WTCDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	WTCDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
 	/* Test data too small
 	 */
 	result = wtcdb_test_open_file_io_handle(
@@ -898,7 +1143,59 @@ int wtcdb_test_index_entry_read_file_io_handle(
 
 	/* Test data invalid
 	 */
-/* TODO implement */
+	result = wtcdb_test_open_file_io_handle(
+	          &file_io_handle,
+	          wtcdb_test_index_entry_data3,
+	          8,
+	          &error );
+
+	WTCDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	WTCDB_TEST_ASSERT_IS_NOT_NULL(
+	 "file_io_handle",
+	 file_io_handle );
+
+	WTCDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	io_handle->file_type      = LIBWTCDB_FILE_TYPE_INDEX_V30;
+	io_handle->format_version = 30;
+
+	result = libwtcdb_index_entry_read_file_io_handle(
+	          index_entry,
+	          io_handle,
+	          file_io_handle,
+	          0,
+	          &error );
+
+	WTCDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	WTCDB_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = wtcdb_test_close_file_io_handle(
+	          &file_io_handle,
+	          &error );
+
+	WTCDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	WTCDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
 
 	/* Clean up
 	 */

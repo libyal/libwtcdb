@@ -84,10 +84,15 @@ int libwtcdb_io_handle_initialize(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_MEMORY,
 		 LIBCERROR_MEMORY_ERROR_SET_FAILED,
-		 "%s: unable to clear file.",
+		 "%s: unable to clear IO handle.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *io_handle );
+
+		*io_handle = NULL;
+
+		return( -1 );
 	}
 	return( 1 );
 

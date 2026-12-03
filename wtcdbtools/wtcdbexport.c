@@ -141,8 +141,14 @@ int main( int argc, char * const argv[] )
 	int verbose                            = 0;
 
 #if defined( __MINGW32__ ) && defined( HAVE_MINGW_BINMODE )
-	_setmode( _fileno( stdout ), _O_BINARY );
-	_setmode( _fileno( stderr ), _O_BINARY );
+	_setmode(
+	 _fileno(
+	  stdout ),
+	 _O_BINARY );
+	_setmode(
+	 _fileno(
+	  stderr ),
+	 _O_BINARY );
 #endif
 
 	libcnotify_stream_set(
@@ -358,7 +364,7 @@ int main( int argc, char * const argv[] )
 	 stdout,
 	 "Opening file.\n" );
 
-#ifdef TODO_SIGNAL_ABORT
+#if defined( TODO_SIGNAL_ABORT )
 	if( wtcdbtools_signal_attach(
 	     wtcdbexport_signal_handler,
 	     &error ) != 1 )
@@ -402,7 +408,7 @@ int main( int argc, char * const argv[] )
 
 		goto on_error;
 	}
-#ifdef TODO_SIGNAL_ABORT
+#if defined( TODO_SIGNAL_ABORT )
 	if( wtcdbtools_signal_detach(
 	     &error ) != 1 )
 	{

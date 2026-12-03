@@ -76,6 +76,53 @@ int wtcdb_test_crc64_weak_calculate(
 	 result,
 	 1 );
 
+	WTCDB_TEST_ASSERT_EQUAL_UINT64(
+	 "crc64",
+	 crc64,
+	 (uint64_t) 0xe7a651bf12fbb17bULL );
+
+	WTCDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libwtcdb_crc64_weak_calculate(
+	          &crc64,
+	          (const uint8_t *) "123456789",
+	          9,
+	          0,
+	          &error );
+
+	WTCDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	WTCDB_TEST_ASSERT_EQUAL_UINT64(
+	 "crc64",
+	 crc64,
+	 (uint64_t) 0x6caeade7cba7e80eULL );
+
+	WTCDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libwtcdb_crc64_weak_calculate(
+	          &crc64,
+	          (const uint8_t *) "123456789",
+	          9,
+	          1,
+	          &error );
+
+	WTCDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	WTCDB_TEST_ASSERT_EQUAL_UINT64(
+	 "crc64",
+	 crc64,
+	 (uint64_t) 0x4f296abc0708d2cbULL );
+
 	WTCDB_TEST_ASSERT_IS_NULL(
 	 "error",
 	 error );

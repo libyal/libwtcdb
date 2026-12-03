@@ -77,7 +77,7 @@ int libwtcdb_error_sprint(
  */
 int libwtcdb_error_backtrace_fprint(
      libwtcdb_error_t *error,
-      FILE *stream )
+     FILE *stream )
 {
 	int print_count = 0;
 

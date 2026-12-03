@@ -135,7 +135,7 @@ void wtcdbtools_output_version_fprint(
 	{
 		return;
 	}
-        fprintf(
+	fprintf(
 	 stream,
 	 "%s %s\n\n",
          program,
@@ -156,7 +156,7 @@ void wtcdbtools_output_version_detailed_fprint(
 	{
 		return;
 	}
-        fprintf(
+	fprintf(
 	 stream,
 	 "%s %s (libwtcdb %s",
          program,
@@ -178,7 +178,7 @@ void wtcdbtools_output_version_detailed_fprint(
 	 ", libfdatetime %s",
 	 LIBFDATETIME_VERSION_STRING );
 
-        fprintf(
+	fprintf(
 	 stream,
 	 ")\n\n" );
 }

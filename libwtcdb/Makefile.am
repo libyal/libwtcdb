@@ -58,9 +58,9 @@ libwtcdb_la_LIBADD = \
 libwtcdb_la_LDFLAGS = -no-undefined -version-info 1:0:0
 
 EXTRA_DIST = \
-	libwtcdb_definitions.h.in \
 	libwtcdb.rc \
-	libwtcdb.rc.in
+	libwtcdb.rc.in \
+	libwtcdb_definitions.h.in
 
 DISTCLEANFILES = \
 	libwtcdb_definitions.h \

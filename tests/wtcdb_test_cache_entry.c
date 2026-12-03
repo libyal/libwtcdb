@@ -57,6 +57,15 @@ uint8_t wtcdb_test_cache_entry_data2[ 80 ] = {
 	0x61, 0x00, 0x61, 0x00, 0x32, 0x00, 0x65, 0x00, 0x35, 0x00, 0x30, 0x00, 0x30, 0x00, 0x35, 0x00,
 	0x31, 0x00, 0x37, 0x00, 0x66, 0x00, 0x32, 0x00, 0x30, 0x00, 0x34, 0x00, 0x35, 0x00, 0x65, 0x00 };
 
+/* Windows 8 cache entry
+ */
+uint8_t wtcdb_test_cache_entry_data3[ 88 ] = {
+	0x43, 0x4d, 0x4d, 0x4d, 0x58, 0x00, 0x00, 0x00, 0x16, 0xd7, 0xf9, 0x93, 0xb2, 0x27, 0x26, 0xd5,
+	0x20, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x74, 0xf9, 0xe6, 0x9c, 0x7c, 0x32, 0x07, 0xf0, 0x35, 0x00, 0x33, 0x00,
+	0x36, 0x00, 0x31, 0x00, 0x38, 0x00, 0x64, 0x00, 0x61, 0x00, 0x38, 0x00, 0x32, 0x00, 0x62, 0x00,
+	0x65, 0x00, 0x64, 0x00, 0x37, 0x00, 0x38, 0x00, 0x66, 0x00, 0x62, 0x00 };
+
 /* Windows Vista cache entry with invalid signature
  */
 uint8_t wtcdb_test_cache_entry_error_data1[ 88 ] = {
@@ -92,6 +101,26 @@ uint8_t wtcdb_test_cache_entry_error_data3[ 88 ] = {
 uint8_t wtcdb_test_cache_entry_error_data4[ 88 ] = {
 	0x43, 0x4d, 0x4d, 0x4d, 0x58, 0x00, 0x00, 0x00, 0x16, 0xd7, 0xf9, 0x93, 0xb2, 0x27, 0x26, 0xd5,
 	0x6c, 0x00, 0x6e, 0x00, 0x6b, 0x00, 0x00, 0x00, 0x20, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff,
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x74, 0xf9, 0xe6, 0x9c, 0x7c, 0x32, 0x07, 0xf0, 0x35, 0x00, 0x33, 0x00, 0x36, 0x00, 0x31, 0x00,
+	0x38, 0x00, 0x64, 0x00, 0x61, 0x00, 0x38, 0x00, 0x32, 0x00, 0x62, 0x00, 0x65, 0x00, 0x64, 0x00,
+	0x37, 0x00, 0x38, 0x00, 0x66, 0x00, 0x62, 0x00 };
+
+/* Windows Vista cache entry with identifier size out of bounds
+ */
+uint8_t wtcdb_test_cache_entry_error_data5[ 88 ] = {
+	0x43, 0x4d, 0x4d, 0x4d, 0x58, 0x00, 0x00, 0x00, 0x16, 0xd7, 0xf9, 0x93, 0xb2, 0x27, 0x26, 0xd5,
+	0x6c, 0x00, 0x6e, 0x00, 0x6b, 0x00, 0x00, 0x00, 0x30, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x74, 0xf9, 0xe6, 0x9c, 0x7c, 0x32, 0x07, 0xf0, 0x35, 0x00, 0x33, 0x00, 0x36, 0x00, 0x31, 0x00,
+	0x38, 0x00, 0x64, 0x00, 0x61, 0x00, 0x38, 0x00, 0x32, 0x00, 0x62, 0x00, 0x65, 0x00, 0x64, 0x00,
+	0x37, 0x00, 0x38, 0x00, 0x66, 0x00, 0x62, 0x00 };
+
+/* Windows Vista cache entry with padding size out of bounds
+ */
+uint8_t wtcdb_test_cache_entry_error_data6[ 88 ] = {
+	0x43, 0x4d, 0x4d, 0x4d, 0x58, 0x00, 0x00, 0x00, 0x16, 0xd7, 0xf9, 0x93, 0xb2, 0x27, 0x26, 0xd5,
+	0x6c, 0x00, 0x6e, 0x00, 0x6b, 0x00, 0x00, 0x00, 0x20, 0x00, 0x00, 0x00, 0x10, 0x00, 0x00, 0x00,
 	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 	0x74, 0xf9, 0xe6, 0x9c, 0x7c, 0x32, 0x07, 0xf0, 0x35, 0x00, 0x33, 0x00, 0x36, 0x00, 0x31, 0x00,
 	0x38, 0x00, 0x64, 0x00, 0x61, 0x00, 0x38, 0x00, 0x32, 0x00, 0x62, 0x00, 0x65, 0x00, 0x64, 0x00,
@@ -408,6 +437,63 @@ int wtcdb_test_cache_entry_header_read_data(
 	          io_handle,
 	          wtcdb_test_cache_entry_data2,
 	          80,
+	          &error );
+
+	WTCDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	WTCDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	io_handle->file_type      = LIBWTCDB_FILE_TYPE_CACHE;
+	io_handle->format_version = 30;
+
+	result = libwtcdb_cache_entry_header_read_data(
+	          cache_entry,
+	          io_handle,
+	          wtcdb_test_cache_entry_data3,
+	          88,
+	          &error );
+
+	WTCDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	WTCDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	io_handle->file_type      = LIBWTCDB_FILE_TYPE_CACHE;
+	io_handle->format_version = 31;
+
+	result = libwtcdb_cache_entry_header_read_data(
+	          cache_entry,
+	          io_handle,
+	          wtcdb_test_cache_entry_data3,
+	          88,
+	          &error );
+
+	WTCDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	WTCDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	io_handle->file_type      = LIBWTCDB_FILE_TYPE_CACHE;
+	io_handle->format_version = 32;
+
+	result = libwtcdb_cache_entry_header_read_data(
+	          cache_entry,
+	          io_handle,
+	          wtcdb_test_cache_entry_data3,
+	          88,
 	          &error );
 
 	WTCDB_TEST_ASSERT_EQUAL_INT(
@@ -961,6 +1047,157 @@ int wtcdb_test_cache_entry_read_file_io_handle(
 	 "error",
 	 error );
 
+	/* Initialize file IO handle
+	 */
+	result = wtcdb_test_open_file_io_handle(
+	          &file_io_handle,
+	          wtcdb_test_cache_entry_data3,
+	          88,
+	          &error );
+
+	WTCDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	WTCDB_TEST_ASSERT_IS_NOT_NULL(
+	 "file_io_handle",
+	 file_io_handle );
+
+	WTCDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test regular cases
+	 */
+	io_handle->file_type      = LIBWTCDB_FILE_TYPE_CACHE;
+	io_handle->format_version = 30;
+
+	result = libwtcdb_cache_entry_read_file_io_handle(
+	          cache_entry,
+	          io_handle,
+	          file_io_handle,
+	          0,
+	          &error );
+
+	WTCDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	WTCDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	io_handle->format_version = 31;
+
+	result = libwtcdb_cache_entry_read_file_io_handle(
+	          cache_entry,
+	          io_handle,
+	          file_io_handle,
+	          0,
+	          &error );
+
+	WTCDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	WTCDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	io_handle->format_version = 32;
+
+	result = libwtcdb_cache_entry_read_file_io_handle(
+	          cache_entry,
+	          io_handle,
+	          file_io_handle,
+	          0,
+	          &error );
+
+	WTCDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	WTCDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Clean up file IO handle
+	 */
+	result = wtcdb_test_close_file_io_handle(
+	          &file_io_handle,
+	          &error );
+
+	WTCDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	WTCDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Initialize file IO handle
+	 */
+	result = wtcdb_test_open_file_io_handle(
+	          &file_io_handle,
+	          wtcdb_test_cache_entry_data3,
+	          68,
+	          &error );
+
+	WTCDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	WTCDB_TEST_ASSERT_IS_NOT_NULL(
+	 "file_io_handle",
+	 file_io_handle );
+
+	WTCDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test identifier data too small
+	 */
+	io_handle->file_type      = LIBWTCDB_FILE_TYPE_CACHE;
+	io_handle->format_version = 30;
+
+	result = libwtcdb_cache_entry_read_file_io_handle(
+	          cache_entry,
+	          io_handle,
+	          file_io_handle,
+	          0,
+	          &error );
+
+	WTCDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	WTCDB_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = wtcdb_test_close_file_io_handle(
+	          &file_io_handle,
+	          &error );
+
+	WTCDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	WTCDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
 	/* Test data too small
 	 */
 	result = wtcdb_test_open_file_io_handle(
@@ -1131,13 +1368,177 @@ int wtcdb_test_cache_entry_read_file_io_handle(
 
 	/* Test identifier data too small
 	 */
-/* TODO implement */
+	result = wtcdb_test_open_file_io_handle(
+	          &file_io_handle,
+	          wtcdb_test_cache_entry_data1,
+	          80,
+	          &error );
+
+	WTCDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	WTCDB_TEST_ASSERT_IS_NOT_NULL(
+	 "file_io_handle",
+	 file_io_handle );
+
+	WTCDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	io_handle->file_type      = LIBWTCDB_FILE_TYPE_CACHE;
+	io_handle->format_version = 20;
+
+	result = libwtcdb_cache_entry_read_file_io_handle(
+	          cache_entry,
+	          io_handle,
+	          file_io_handle,
+	          0,
+	          &error );
+
+	WTCDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	WTCDB_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = wtcdb_test_close_file_io_handle(
+	          &file_io_handle,
+	          &error );
+
+	WTCDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	WTCDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
 
 	/* Test invalid padding size
 	 */
 	result = wtcdb_test_open_file_io_handle(
 	          &file_io_handle,
 	          wtcdb_test_cache_entry_error_data4,
+	          88,
+	          &error );
+
+	WTCDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	WTCDB_TEST_ASSERT_IS_NOT_NULL(
+	 "file_io_handle",
+	 file_io_handle );
+
+	WTCDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	io_handle->file_type      = LIBWTCDB_FILE_TYPE_CACHE;
+	io_handle->format_version = 20;
+
+	result = libwtcdb_cache_entry_read_file_io_handle(
+	          cache_entry,
+	          io_handle,
+	          file_io_handle,
+	          0,
+	          &error );
+
+	WTCDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	WTCDB_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = wtcdb_test_close_file_io_handle(
+	          &file_io_handle,
+	          &error );
+
+	WTCDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	WTCDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test identifier size out of bounds
+	 */
+	result = wtcdb_test_open_file_io_handle(
+	          &file_io_handle,
+	          wtcdb_test_cache_entry_error_data5,
+	          88,
+	          &error );
+
+	WTCDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	WTCDB_TEST_ASSERT_IS_NOT_NULL(
+	 "file_io_handle",
+	 file_io_handle );
+
+	WTCDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	io_handle->file_type      = LIBWTCDB_FILE_TYPE_CACHE;
+	io_handle->format_version = 20;
+
+	result = libwtcdb_cache_entry_read_file_io_handle(
+	          cache_entry,
+	          io_handle,
+	          file_io_handle,
+	          0,
+	          &error );
+
+	WTCDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	WTCDB_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = wtcdb_test_close_file_io_handle(
+	          &file_io_handle,
+	          &error );
+
+	WTCDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	WTCDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test padding size out of bounds
+	 */
+	result = wtcdb_test_open_file_io_handle(
+	          &file_io_handle,
+	          wtcdb_test_cache_entry_error_data6,
 	          88,
 	          &error );
 

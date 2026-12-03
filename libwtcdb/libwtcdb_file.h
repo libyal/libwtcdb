@@ -110,12 +110,12 @@ int libwtcdb_file_close(
      libwtcdb_file_t *file,
      libcerror_error_t **error );
 
-int libwtcdb_file_open_read(
+int libwtcdb_internal_file_open_read(
      libwtcdb_internal_file_t *internal_file,
      libbfio_handle_t *file_io_handle,
      libcerror_error_t **error );
 
-int libwtcdb_file_read_entries(
+int libwtcdb_internal_file_read_entries(
      libwtcdb_internal_file_t *internal_file,
      libbfio_handle_t *file_io_handle,
      uint32_t first_entry_offset,

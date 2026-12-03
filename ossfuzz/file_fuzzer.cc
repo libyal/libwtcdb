@@ -36,10 +36,10 @@ extern "C" {
  */
 LIBWTCDB_EXTERN \
 int libwtcdb_file_open_file_io_handle(
-      libwtcdb_file_t *file,
-      libbfio_handle_t *file_io_handle,
-      int access_flags,
-      libwtcdb_error_t **error );
+     libwtcdb_file_t *file,
+     libbfio_handle_t *file_io_handle,
+     int access_flags,
+     libwtcdb_error_t **error );
 
 #endif /* !defined( LIBWTCDB_HAVE_BFIO ) */
 

@@ -198,7 +198,7 @@ int wtcdb_test_get_narrow_source(
 		          (libuna_utf16_character_t *) source,
 		          source_length + 1,
 		          error );
-#endif
+#endif /* SIZEOF_WCHAR_T == 4 */
 	}
 	if( result != 1 )
 	{
@@ -413,7 +413,7 @@ int wtcdb_test_get_wide_source(
 		          source_length + 1,
 		          libclocale_codepage,
 		          error );
-#endif
+#endif /* SIZEOF_WCHAR_T == 4 */
 	}
 	if( result != 1 )
 	{

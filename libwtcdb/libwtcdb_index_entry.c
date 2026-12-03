@@ -1,5 +1,5 @@
 /*
- * Cache entry functions
+ * Index entry functions
  *
  * Copyright (C) 2010-2026, Joachim Metz <joachim.metz@gmail.com>
  *
@@ -92,7 +92,12 @@ int libwtcdb_index_entry_initialize(
 		 "%s: unable to clear index entry.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *index_entry );
+
+		*index_entry = NULL;
+
+		return( -1 );
 	}
 	return( 1 );
 

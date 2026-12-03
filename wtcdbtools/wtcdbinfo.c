@@ -127,8 +127,14 @@ int main( int argc, char * const argv[] )
 	int verbose                = 0;
 
 #if defined( __MINGW32__ ) && defined( HAVE_MINGW_BINMODE )
-	_setmode( _fileno( stdout ), _O_BINARY );
-	_setmode( _fileno( stderr ), _O_BINARY );
+	_setmode(
+	 _fileno(
+	  stdout ),
+	 _O_BINARY );
+	_setmode(
+	 _fileno(
+	  stderr ),
+	 _O_BINARY );
 #endif
 
 	libcnotify_stream_set(

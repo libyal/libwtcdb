@@ -22,9 +22,11 @@
 #include <common.h>
 #include <types.h>
 
+#include "libwtcdb_crc.h"
 #include "libwtcdb_libcerror.h"
 
-/* Table of CRC-64 values of 8-bit values */
+/* Table of CRC-64 values of 8-bit values
+ */
 const uint64_t libwtcdb_crc64_table[ 256 ] = {
 	0x0000000000000000ULL, 0x0809e8a2969451e9ULL, 0x1013d1452d28a3d2ULL, 0x181a39e7bbbcf23bULL,
 	0x2027a28a5a5147a4ULL, 0x282e4a28ccc5164dULL, 0x303473cf7779e476ULL, 0x383d9b6de1edb59fULL,
@@ -142,14 +144,14 @@ int libwtcdb_crc64_weak_calculate(
 	}
 	*crc64 = initial_value;
 
-        for( buffer_offset = 0;
+	for( buffer_offset = 0;
 	     buffer_offset < size;
 	     buffer_offset++ )
 	{
 		crc64_table_index = ( *crc64 ^ buffer[ buffer_offset ] ) & (uint64_t) 0x00000000000000ffULL;
 
 		*crc64 = libwtcdb_crc64_table[ crc64_table_index ] ^ ( *crc64 >> 8 );
-        }
+	}
 	return( 1 );
 }
 

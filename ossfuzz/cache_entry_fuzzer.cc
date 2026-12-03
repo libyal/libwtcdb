@@ -102,7 +102,6 @@ int LLVMFuzzerTestOneInput(
 		 NULL );
 	}
 
-on_error_libwtcdb_cache_entry:
 	libwtcdb_cache_entry_free(
 	 &cache_entry,
 	 NULL );

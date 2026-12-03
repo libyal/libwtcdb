@@ -207,8 +207,13 @@ int wtcdb_test_check_file_signature(
 {
 	char narrow_source[ 256 ];
 
-	libcerror_error_t *error = NULL;
-	int result               = 0;
+	libcerror_error_t *error        = NULL;
+	int result                      = 0;
+
+#if defined( HAVE_WTCDB_TEST_MEMORY )
+	int number_of_malloc_fail_tests = 3;
+	int test_number                 = 0;
+#endif
 
 	if( source != NULL )
 	{
@@ -278,35 +283,56 @@ int wtcdb_test_check_file_signature(
 	libcerror_error_free(
 	 &error );
 
+	result = libwtcdb_check_file_signature(
+	          "nonexistent_file.db",
+	          &error );
+
+	WTCDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	WTCDB_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
 	if( source != NULL )
 	{
 #if defined( HAVE_WTCDB_TEST_MEMORY )
 
-		/* Test libwtcdb_check_file_signature with malloc failing in libbfio_file_initialize
-		 */
-		wtcdb_test_malloc_attempts_before_fail = 0;
-
-		result = libwtcdb_check_file_signature(
-		          narrow_source,
-		          &error );
-
-		if( wtcdb_test_malloc_attempts_before_fail != -1 )
+		for( test_number = 0;
+		     test_number < number_of_malloc_fail_tests;
+		     test_number++ )
 		{
-			wtcdb_test_malloc_attempts_before_fail = -1;
-		}
-		else
-		{
-			WTCDB_TEST_ASSERT_EQUAL_INT(
-			 "result",
-			 result,
-			 -1 );
+			/* Test libwtcdb_check_file_signature with malloc failing
+			 */
+			wtcdb_test_malloc_attempts_before_fail = test_number;
 
-			WTCDB_TEST_ASSERT_IS_NOT_NULL(
-			 "error",
-			 error );
+			result = libwtcdb_check_file_signature(
+			          narrow_source,
+			          &error );
 
-			libcerror_error_free(
-			 &error );
+			if( wtcdb_test_malloc_attempts_before_fail != -1 )
+			{
+				wtcdb_test_malloc_attempts_before_fail = -1;
+			}
+			else
+			{
+				WTCDB_TEST_ASSERT_EQUAL_INT(
+				 "result",
+				 result,
+				 -1 );
+
+				WTCDB_TEST_ASSERT_IS_NOT_NULL(
+				 "error",
+				 error );
+
+				libcerror_error_free(
+				 &error );
+			}
 		}
 #endif /* defined( HAVE_WTCDB_TEST_MEMORY ) */
 	}
@@ -331,8 +357,13 @@ int wtcdb_test_check_file_signature_wide(
 {
 	wchar_t wide_source[ 256 ];
 
-	libcerror_error_t *error = NULL;
-	int result               = 0;
+	libcerror_error_t *error        = NULL;
+	int result                      = 0;
+
+#if defined( HAVE_WTCDB_TEST_MEMORY )
+	int number_of_malloc_fail_tests = 3;
+	int test_number                 = 0;
+#endif
 
 	if( source != NULL )
 	{
@@ -402,35 +433,56 @@ int wtcdb_test_check_file_signature_wide(
 	libcerror_error_free(
 	 &error );
 
+	result = libwtcdb_check_file_signature_wide(
+	          L"nonexistent_file.db",
+	          &error );
+
+	WTCDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	WTCDB_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
 	if( source != NULL )
 	{
 #if defined( HAVE_WTCDB_TEST_MEMORY )
 
-		/* Test libwtcdb_check_file_signature_wide with malloc failing in libbfio_file_initialize
-		 */
-		wtcdb_test_malloc_attempts_before_fail = 0;
-
-		result = libwtcdb_check_file_signature_wide(
-		          wide_source,
-		          &error );
-
-		if( wtcdb_test_malloc_attempts_before_fail != -1 )
+		for( test_number = 0;
+		     test_number < number_of_malloc_fail_tests;
+		     test_number++ )
 		{
-			wtcdb_test_malloc_attempts_before_fail = -1;
-		}
-		else
-		{
-			WTCDB_TEST_ASSERT_EQUAL_INT(
-			 "result",
-			 result,
-			 -1 );
+			/* Test libwtcdb_check_file_signature_wide with malloc failing
+			 */
+			wtcdb_test_malloc_attempts_before_fail = test_number;
 
-			WTCDB_TEST_ASSERT_IS_NOT_NULL(
-			 "error",
-			 error );
+			result = libwtcdb_check_file_signature_wide(
+			          wide_source,
+			          &error );
 
-			libcerror_error_free(
-			 &error );
+			if( wtcdb_test_malloc_attempts_before_fail != -1 )
+			{
+				wtcdb_test_malloc_attempts_before_fail = -1;
+			}
+			else
+			{
+				WTCDB_TEST_ASSERT_EQUAL_INT(
+				 "result",
+				 result,
+				 -1 );
+
+				WTCDB_TEST_ASSERT_IS_NOT_NULL(
+				 "error",
+				 error );
+
+				libcerror_error_free(
+				 &error );
+			}
 		}
 #endif /* defined( HAVE_WTCDB_TEST_MEMORY ) */
 	}
@@ -454,6 +506,8 @@ int wtcdb_test_check_file_signature_file_io_handle(
      const system_character_t *source )
 {
 	uint8_t empty_block[ 8192 ];
+	uint8_t index_v30_signature[ 8 ] = {
+		0x00, 0x00, 0x00, 0x00, 0x49, 0x4d, 0x4d, 0x4d };
 
 	libbfio_handle_t *file_io_handle = NULL;
 	libcerror_error_t *error         = NULL;
@@ -691,6 +745,187 @@ int wtcdb_test_check_file_signature_file_io_handle(
 	 "result",
 	 result,
 	 0 );
+
+	WTCDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test check file signature with index v30 signature
+	 */
+	result = wtcdb_test_open_file_io_handle(
+	          &file_io_handle,
+	          index_v30_signature,
+	          8,
+	          &error );
+
+	WTCDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	WTCDB_TEST_ASSERT_IS_NOT_NULL(
+	 "file_io_handle",
+	 file_io_handle );
+
+	WTCDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libwtcdb_check_file_signature_file_io_handle(
+	          file_io_handle,
+	          &error );
+
+	WTCDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	WTCDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = wtcdb_test_close_file_io_handle(
+	          &file_io_handle,
+	          &error );
+
+	WTCDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	WTCDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test check file signature with unopened handle and data too small
+	 */
+	result = libbfio_memory_range_initialize(
+	          &file_io_handle,
+	          &error );
+
+	WTCDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	WTCDB_TEST_ASSERT_IS_NOT_NULL(
+	 "file_io_handle",
+	 file_io_handle );
+
+	WTCDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libbfio_memory_range_set(
+	          file_io_handle,
+	          empty_block,
+	          1,
+	          &error );
+
+	WTCDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	WTCDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libwtcdb_check_file_signature_file_io_handle(
+	          file_io_handle,
+	          &error );
+
+	WTCDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	WTCDB_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libbfio_handle_free(
+	          &file_io_handle,
+	          &error );
+
+	WTCDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	WTCDB_TEST_ASSERT_IS_NULL(
+	 "file_io_handle",
+	 file_io_handle );
+
+	WTCDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test check file signature with unopened file handle that fails to open
+	 */
+	result = libbfio_file_initialize(
+	          &file_io_handle,
+	          &error );
+
+	WTCDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	WTCDB_TEST_ASSERT_IS_NOT_NULL(
+	 "file_io_handle",
+	 file_io_handle );
+
+	WTCDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libbfio_file_set_name(
+	          file_io_handle,
+	          "nonexistent_file.db",
+	          19,
+	          &error );
+
+	WTCDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	WTCDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libwtcdb_check_file_signature_file_io_handle(
+	          file_io_handle,
+	          &error );
+
+	WTCDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	WTCDB_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libbfio_handle_free(
+	          &file_io_handle,
+	          &error );
+
+	WTCDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	WTCDB_TEST_ASSERT_IS_NULL(
+	 "file_io_handle",
+	 file_io_handle );
 
 	WTCDB_TEST_ASSERT_IS_NULL(
 	 "error",

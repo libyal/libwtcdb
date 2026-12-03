@@ -94,7 +94,12 @@ int log_handle_initialize(
 		 "%s: unable to clear log handle.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *log_handle );
+
+		*log_handle = NULL;
+
+		return( -1 );
 	}
 	return( 1 );
 
@@ -241,7 +246,7 @@ int log_handle_close(
 #define VAEND( argument_list ) \
 	va_end( argument_list ); }
 
-#endif
+#endif /* defined( HAVE_STDARG_H ) || defined( WINAPI ) */
 
 /* Print a formatted string on the notify stream
  */

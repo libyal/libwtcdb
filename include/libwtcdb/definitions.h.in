@@ -38,16 +38,19 @@
 enum LIBWTCDB_ACCESS_FLAGS
 {
 	LIBWTCDB_ACCESS_FLAG_READ	= 0x01,
-/* Reserved: not supported yet */
+/* Reserved: not supported yet
+ */
 	LIBWTCDB_ACCESS_FLAG_WRITE	= 0x02
 };
 
 /* The file access macros
  */
 #define LIBWTCDB_OPEN_READ		( LIBWTCDB_ACCESS_FLAG_READ )
-/* Reserved: not supported yet */
+/* Reserved: not supported yet
+ */
 #define LIBWTCDB_OPEN_WRITE		( LIBWTCDB_ACCESS_FLAG_WRITE )
-/* Reserved: not supported yet */
+/* Reserved: not supported yet
+ */
 #define LIBWTCDB_OPEN_READ_WRITE	( LIBWTCDB_ACCESS_FLAG_READ | LIBWTCDB_ACCESS_FLAG_WRITE )
 
 /* The file types

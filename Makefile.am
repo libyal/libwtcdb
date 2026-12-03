@@ -28,10 +28,10 @@ DPKG_FILES = \
 	dpkg/compat \
 	dpkg/control \
 	dpkg/copyright \
-	dpkg/rules \
 	dpkg/libwtcdb-dev.install \
-	dpkg/libwtcdb.install \
 	dpkg/libwtcdb-tools.install \
+	dpkg/libwtcdb.install \
+	dpkg/rules \
 	dpkg/source/format
 
 GETTEXT_FILES = \
@@ -57,9 +57,9 @@ DISTCLEANFILES = \
 	config.log \
 	libwtcdb.pc \
 	libwtcdb.spec \
+	po/Makevars \
 	Makefile \
-	Makefile.in \
-	po/Makevars
+	Makefile.in
 
 pkgconfigdir = $(libdir)/pkgconfig
 

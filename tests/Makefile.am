@@ -25,6 +25,7 @@ check_AUTOTESTS = \
 check_PROGRAMS = \
 	wtcdb_test_cache_entry \
 	wtcdb_test_crc \
+	wtcdb_test_debug \
 	wtcdb_test_error \
 	wtcdb_test_file \
 	wtcdb_test_file_header \
@@ -67,6 +68,30 @@ wtcdb_test_crc_SOURCES = \
 	wtcdb_test_unused.h
 
 wtcdb_test_crc_LDADD = \
+	../libwtcdb/libwtcdb.la \
+	@LIBCERROR_LIBADD@
+
+wtcdb_test_debug_SOURCES = \
+	wtcdb_test_debug.c \
+	wtcdb_test_functions.c wtcdb_test_functions.h \
+	wtcdb_test_libbfio.h \
+	wtcdb_test_libcerror.h \
+	wtcdb_test_libuna.h \
+	wtcdb_test_libwtcdb.h \
+	wtcdb_test_macros.h \
+	wtcdb_test_memory.c wtcdb_test_memory.h \
+	wtcdb_test_unused.h
+
+wtcdb_test_debug_LDADD = \
+	@LIBBFIO_LIBADD@ \
+	@LIBCPATH_LIBADD@ \
+	@LIBCFILE_LIBADD@ \
+	@LIBUNA_LIBADD@ \
+	@LIBCSPLIT_LIBADD@ \
+	@LIBCNOTIFY_LIBADD@ \
+	@LIBCLOCALE_LIBADD@ \
+	@LIBCDATA_LIBADD@ \
+	@LIBFDATETIME_LIBADD@ \
 	../libwtcdb/libwtcdb.la \
 	@LIBCERROR_LIBADD@
 

@@ -49,6 +49,42 @@ uint8_t wtcdb_test_file_header_data2[ 24 ] = {
 	0x49, 0x4d, 0x4d, 0x4d, 0x14, 0x00, 0x00, 0x00, 0x12, 0x00, 0x00, 0x00, 0x81, 0x00, 0x00, 0x00,
 	0xca, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 };
 
+/* Index file header (v30)
+ */
+uint8_t wtcdb_test_file_header_data3[ 28 ] = {
+	0x00, 0x00, 0x00, 0x00, 0x49, 0x4d, 0x4d, 0x4d, 0x1e, 0x00, 0x00, 0x00, 0x81, 0x00, 0x00, 0x00,
+	0xca, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 };
+
+/* Cache file header (v30) with first entry offset 0
+ */
+uint8_t wtcdb_test_file_header_data4[ 24 ] = {
+	0x43, 0x4d, 0x4d, 0x4d, 0x1e, 0x00, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x18, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 };
+
+/* Cache file header (v31)
+ */
+uint8_t wtcdb_test_file_header_data5[ 24 ] = {
+	0x43, 0x4d, 0x4d, 0x4d, 0x1f, 0x00, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00, 0x18, 0x00, 0x00, 0x00,
+	0x18, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 };
+
+/* Cache file header (v32)
+ */
+uint8_t wtcdb_test_file_header_data6[ 24 ] = {
+	0x43, 0x4d, 0x4d, 0x4d, 0x20, 0x00, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00, 0x18, 0x00, 0x00, 0x00,
+	0x18, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 };
+
+/* Index file header (v31)
+ */
+uint8_t wtcdb_test_file_header_data7[ 28 ] = {
+	0x00, 0x00, 0x00, 0x00, 0x49, 0x4d, 0x4d, 0x4d, 0x1f, 0x00, 0x00, 0x00, 0x81, 0x00, 0x00, 0x00,
+	0xca, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 };
+
+/* Index file header (v32)
+ */
+uint8_t wtcdb_test_file_header_data8[ 28 ] = {
+	0x00, 0x00, 0x00, 0x00, 0x49, 0x4d, 0x4d, 0x4d, 0x20, 0x00, 0x00, 0x00, 0x81, 0x00, 0x00, 0x00,
+	0xca, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 };
+
 /* Cache file header with invalid signature
  */
 uint8_t wtcdb_test_file_header_error_data1[ 24 ] = {
@@ -73,6 +109,12 @@ uint8_t wtcdb_test_file_header_error_data4[ 24 ] = {
 	0x43, 0x4d, 0x4d, 0x4d, 0x14, 0x00, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00, 0x0f, 0x00, 0x00, 0x00,
 	0x18, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 };
 
+/* Index file header (v30) with unsupported format version
+ */
+uint8_t wtcdb_test_file_header_error_data5[ 28 ] = {
+	0x00, 0x00, 0x00, 0x00, 0x49, 0x4d, 0x4d, 0x4d, 0xff, 0xff, 0xff, 0xff, 0x81, 0x00, 0x00, 0x00,
+	0xca, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 };
+
 #if defined( __GNUC__ ) && !defined( LIBWTCDB_DLL_IMPORT )
 
 /* Tests the libwtcdb_file_header_initialize function
@@ -81,14 +123,14 @@ uint8_t wtcdb_test_file_header_error_data4[ 24 ] = {
 int wtcdb_test_file_header_initialize(
      void )
 {
-	libcerror_error_t *error          = NULL;
+	libcerror_error_t *error            = NULL;
 	libwtcdb_file_header_t *file_header = NULL;
-	int result                        = 0;
+	int result                          = 0;
 
 #if defined( HAVE_WTCDB_TEST_MEMORY )
-	int number_of_malloc_fail_tests   = 1;
-	int number_of_memset_fail_tests   = 1;
-	int test_number                   = 0;
+	int number_of_malloc_fail_tests     = 1;
+	int number_of_memset_fail_tests     = 1;
+	int test_number                     = 0;
 #endif
 
 	/* Test regular cases
@@ -369,6 +411,111 @@ int wtcdb_test_file_header_read_data(
 	 "error",
 	 error );
 
+	result = libwtcdb_file_header_read_data(
+	          file_header,
+	          wtcdb_test_file_header_data3,
+	          28,
+	          &error );
+
+	WTCDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	WTCDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libwtcdb_file_header_read_data(
+	          file_header,
+	          wtcdb_test_file_header_data4,
+	          24,
+	          &error );
+
+	WTCDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	WTCDB_TEST_ASSERT_EQUAL_UINT32(
+	 "file_header->first_entry_offset",
+	 file_header->first_entry_offset,
+	 24 );
+
+	WTCDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libwtcdb_file_header_read_data(
+	          file_header,
+	          wtcdb_test_file_header_data5,
+	          24,
+	          &error );
+
+	WTCDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	WTCDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libwtcdb_file_header_read_data(
+	          file_header,
+	          wtcdb_test_file_header_data6,
+	          24,
+	          &error );
+
+	WTCDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	WTCDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libwtcdb_file_header_read_data(
+	          file_header,
+	          wtcdb_test_file_header_data7,
+	          28,
+	          &error );
+
+	WTCDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	WTCDB_TEST_ASSERT_EQUAL_UINT32(
+	 "file_header->first_entry_offset",
+	 file_header->first_entry_offset,
+	 0x78 );
+
+	WTCDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libwtcdb_file_header_read_data(
+	          file_header,
+	          wtcdb_test_file_header_data8,
+	          28,
+	          &error );
+
+	WTCDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	WTCDB_TEST_ASSERT_EQUAL_UINT32(
+	 "file_header->first_entry_offset",
+	 file_header->first_entry_offset,
+	 0xd8 );
+
+	WTCDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
 	/* Test error cases
 	 */
 	result = libwtcdb_file_header_read_data(
@@ -515,6 +662,42 @@ int wtcdb_test_file_header_read_data(
 	libcerror_error_free(
 	 &error );
 
+	result = libwtcdb_file_header_read_data(
+	          file_header,
+	          wtcdb_test_file_header_error_data5,
+	          28,
+	          &error );
+
+	WTCDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	WTCDB_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libwtcdb_file_header_read_data(
+	          file_header,
+	          wtcdb_test_file_header_data3,
+	          20,
+	          &error );
+
+	WTCDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	WTCDB_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
 	/* Clean up
 	 */
 	result = libwtcdb_file_header_free(
@@ -618,6 +801,73 @@ int wtcdb_test_file_header_read_file_io_handle(
 	 "error",
 	 error );
 
+	/* Clean up file IO handle
+	 */
+	result = wtcdb_test_close_file_io_handle(
+	          &file_io_handle,
+	          &error );
+
+	WTCDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	WTCDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Initialize file IO handle
+	 */
+	result = wtcdb_test_open_file_io_handle(
+	          &file_io_handle,
+	          wtcdb_test_file_header_data3,
+	          28,
+	          &error );
+
+	WTCDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	WTCDB_TEST_ASSERT_IS_NOT_NULL(
+	 "file_io_handle",
+	 file_io_handle );
+
+	WTCDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test regular cases
+	 */
+	result = libwtcdb_file_header_read_file_io_handle(
+	          file_header,
+	          file_io_handle,
+	          &error );
+
+	WTCDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	WTCDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Clean up file IO handle
+	 */
+	result = wtcdb_test_close_file_io_handle(
+	          &file_io_handle,
+	          &error );
+
+	WTCDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	WTCDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
 	/* Test error cases
 	 */
 	result = libwtcdb_file_header_read_file_io_handle(
@@ -653,21 +903,6 @@ int wtcdb_test_file_header_read_file_io_handle(
 
 	libcerror_error_free(
 	 &error );
-
-	/* Clean up file IO handle
-	 */
-	result = wtcdb_test_close_file_io_handle(
-	          &file_io_handle,
-	          &error );
-
-	WTCDB_TEST_ASSERT_EQUAL_INT(
-	 "result",
-	 result,
-	 0 );
-
-	WTCDB_TEST_ASSERT_IS_NULL(
-	 "error",
-	 error );
 
 	/* Test data too small
 	 */

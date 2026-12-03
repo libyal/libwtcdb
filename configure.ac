@@ -2,7 +2,7 @@ AC_PREREQ([2.71])
 
 AC_INIT(
   [libwtcdb],
-  [20261107],
+  [20261202],
   [https://github.com/libyal/libwtcdb/issues])
 
 AC_CONFIG_SRCDIR(

@@ -93,7 +93,12 @@ int libwtcdb_cache_entry_initialize(
 		 "%s: unable to clear cache entry.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *cache_entry );
+
+		*cache_entry = NULL;
+
+		return( -1 );
 	}
 	return( 1 );
 
@@ -384,7 +389,8 @@ int libwtcdb_cache_entry_header_read_data(
 
 		if( io_handle->format_version == 20 )
 		{
-/* TODO make a string of this ?*/
+			/* TODO make a string of this
+			 */
 			libcnotify_printf(
 			 "%s: file extension\t\t\t: ",
 			 function );

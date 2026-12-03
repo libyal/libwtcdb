@@ -28,11 +28,11 @@
 #include "libwtcdb_cache_entry.h"
 #include "libwtcdb_debug.h"
 #include "libwtcdb_definitions.h"
+#include "libwtcdb_file.h"
+#include "libwtcdb_file_header.h"
 #include "libwtcdb_index_entry.h"
 #include "libwtcdb_io_handle.h"
 #include "libwtcdb_item.h"
-#include "libwtcdb_file.h"
-#include "libwtcdb_file_header.h"
 #include "libwtcdb_libbfio.h"
 #include "libwtcdb_libcdata.h"
 #include "libwtcdb_libcerror.h"
@@ -345,16 +345,17 @@ int libwtcdb_file_open(
 	     1,
 	     error ) != 1 )
 	{
-                libcerror_error_set(
-                 error,
-                 LIBCERROR_ERROR_DOMAIN_RUNTIME,
-                 LIBCERROR_RUNTIME_ERROR_SET_FAILED,
-                 "%s: unable to set track offsets read in file IO handle.",
-                 function );
+		libcerror_error_set(
+		 error,
+		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
+		 LIBCERROR_RUNTIME_ERROR_SET_FAILED,
+		 "%s: unable to set track offsets read in file IO handle.",
+		 function );
 
 		goto on_error;
 	}
-#endif
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
+
 	filename_length = narrow_string_length(
 	                   filename );
 
@@ -364,12 +365,12 @@ int libwtcdb_file_open(
 	     filename_length + 1,
 	     error ) != 1 )
 	{
-                libcerror_error_set(
-                 error,
-                 LIBCERROR_ERROR_DOMAIN_RUNTIME,
-                 LIBCERROR_RUNTIME_ERROR_SET_FAILED,
-                 "%s: unable to set filename in file IO handle.",
-                 function );
+		libcerror_error_set(
+		 error,
+		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
+		 LIBCERROR_RUNTIME_ERROR_SET_FAILED,
+		 "%s: unable to set filename in file IO handle.",
+		 function );
 
 		goto on_error;
 	}
@@ -485,16 +486,17 @@ int libwtcdb_file_open_wide(
 	     1,
 	     error ) != 1 )
 	{
-                libcerror_error_set(
-                 error,
-                 LIBCERROR_ERROR_DOMAIN_RUNTIME,
-                 LIBCERROR_RUNTIME_ERROR_SET_FAILED,
-                 "%s: unable to set track offsets read in file IO handle.",
-                 function );
+		libcerror_error_set(
+		 error,
+		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
+		 LIBCERROR_RUNTIME_ERROR_SET_FAILED,
+		 "%s: unable to set track offsets read in file IO handle.",
+		 function );
 
 		goto on_error;
 	}
-#endif
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
+
 	filename_length = wide_string_length(
 	                   filename );
 
@@ -504,12 +506,12 @@ int libwtcdb_file_open_wide(
 	     filename_length + 1,
 	     error ) != 1 )
 	{
-                libcerror_error_set(
-                 error,
-                 LIBCERROR_ERROR_DOMAIN_RUNTIME,
-                 LIBCERROR_RUNTIME_ERROR_SET_FAILED,
-                 "%s: unable to set filename in file IO handle.",
-                 function );
+		libcerror_error_set(
+		 error,
+		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
+		 LIBCERROR_RUNTIME_ERROR_SET_FAILED,
+		 "%s: unable to set filename in file IO handle.",
+		 function );
 
 		goto on_error;
 	}
@@ -655,7 +657,7 @@ int libwtcdb_file_open_file_io_handle(
 		}
 		file_io_handle_opened_in_library = 1;
 	}
-	if( libwtcdb_file_open_read(
+	if( libwtcdb_internal_file_open_read(
 	     internal_file,
 	     file_io_handle,
 	     error ) != 1 )
@@ -679,7 +681,7 @@ on_error:
 	{
 		libbfio_handle_close(
 		 file_io_handle,
-		 error );
+		 NULL );
 	}
 	return( -1 );
 }
@@ -739,7 +741,8 @@ int libwtcdb_file_close(
 			}
 		}
 	}
-#endif
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
+
 	if( internal_file->file_io_handle_opened_in_library != 0 )
 	{
 		if( libbfio_handle_close(
@@ -809,13 +812,13 @@ int libwtcdb_file_close(
 /* Opens a file for reading
  * Returns 1 if successful or -1 on error
  */
-int libwtcdb_file_open_read(
+int libwtcdb_internal_file_open_read(
      libwtcdb_internal_file_t *internal_file,
      libbfio_handle_t *file_io_handle,
      libcerror_error_t **error )
 {
 	libwtcdb_file_header_t *file_header = NULL;
-	static char *function               = "libwtcdb_file_open_read";
+	static char *function               = "libwtcdb_internal_file_open_read";
 
 #if defined( HAVE_DEBUG_OUTPUT )
 	uint8_t *trailing_data              = NULL;
@@ -925,10 +928,10 @@ int libwtcdb_file_open_read(
 				goto on_error;
 			}
 			read_count = libbfio_handle_read_buffer(
-				      file_io_handle,
-				      trailing_data,
-				      trailing_data_size,
-				      error );
+			              file_io_handle,
+			              trailing_data,
+			              trailing_data_size,
+			              error );
 
 			if( read_count != (ssize_t) trailing_data_size )
 			{
@@ -964,7 +967,7 @@ int libwtcdb_file_open_read(
 		 "Reading entries:\n" );
 	}
 #endif
-	if( libwtcdb_file_read_entries(
+	if( libwtcdb_internal_file_read_entries(
 	     internal_file,
 	     file_io_handle,
 	     file_header->first_entry_offset,
@@ -1018,7 +1021,7 @@ on_error:
 /* Reads the entries into the entries array
  * Returns 1 if successful or -1 on error
  */
-int libwtcdb_file_read_entries(
+int libwtcdb_internal_file_read_entries(
      libwtcdb_internal_file_t *internal_file,
      libbfio_handle_t *file_io_handle,
      uint32_t first_entry_offset,
@@ -1026,7 +1029,7 @@ int libwtcdb_file_read_entries(
 {
 	libwtcdb_cache_entry_t *cache_entry = NULL;
 	libwtcdb_index_entry_t *index_entry = NULL;
-	static char *function               = "libwtcdb_file_read_entries";
+	static char *function               = "libwtcdb_internal_file_read_entries";
 	off64_t file_offset                 = 0;
 	size64_t file_size                  = 0;
 	int entry_index                     = 0;
@@ -1378,7 +1381,7 @@ int libwtcdb_file_get_item(
      libcerror_error_t **error )
 {
 	libwtcdb_internal_file_t *internal_file = NULL;
- 	intptr_t *entry                         = NULL;
+	intptr_t *entry                         = NULL;
 	static char *function                   = "libwtcdb_file_get_item";
 
 	if( file == NULL )
