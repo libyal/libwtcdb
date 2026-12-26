@@ -11,5 +11,11 @@ for TEST_FILE in ${TEST_FILES}
 do
 	URL="https://raw.githubusercontent.com/dfirlabs/greendale-specimens/refs/heads/main/wtcdb/student-pc1/${TEST_FILE}"
 
-	curl -L -o "${TESTS_INPUT_DIRECTORY}/${TEST_SET}/${TEST_FILE}" "${URL}"
+        FILE="${TESTS_INPUT_DIRECTORY}/${TEST_SET}/${TEST_FILE}"
+
+	if ! curl -L -f -sS --retry 3 --retry-delay 2 -o "${FILE}" "${URL}";
+	then
+		echo "Unable to download: ${URL}"
+		exit 1
+	fi
 done

@@ -13,6 +13,7 @@ MSVSCPP_FILES = \
 	libwtcdb/libwtcdb.vcproj \
 	wtcdb_test_cache_entry/wtcdb_test_cache_entry.vcproj \
 	wtcdb_test_crc/wtcdb_test_crc.vcproj \
+	wtcdb_test_debug/wtcdb_test_debug.vcproj \
 	wtcdb_test_error/wtcdb_test_error.vcproj \
 	wtcdb_test_file/wtcdb_test_file.vcproj \
 	wtcdb_test_file_header/wtcdb_test_file_header.vcproj \
