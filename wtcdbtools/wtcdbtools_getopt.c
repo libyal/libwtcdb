@@ -245,10 +245,6 @@ void wtcdbtools_getopt_wrapped_fprint(
 
 				break;
 			}
-			if( word_offset <= line_offset )
-			{
-				break;
-			}
 			next_word_offset++;
 
 			word_offset = next_word_offset;
@@ -446,7 +442,7 @@ void wtcdbtools_getopt_usage_fprint(
 		{
 			largest_string_length = string_length;
 		}
-		if( ( line_length - string_length ) > maximum_line_length )
+		if( ( line_length + string_length ) > maximum_line_length )
 		{
 			fprintf(
 			 stream,

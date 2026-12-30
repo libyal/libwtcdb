@@ -21,6 +21,7 @@
 
 #include <common.h>
 #include <file_stream.h>
+#include <narrow_string.h>
 #include <types.h>
 
 #include <stdio.h>
@@ -33,6 +34,7 @@
 #include <stdlib.h>
 #endif
 
+#include "wtcdb_test_function_hooks.h"
 #include "wtcdb_test_libcerror.h"
 #include "wtcdb_test_macros.h"
 #include "wtcdb_test_unused.h"
@@ -48,6 +50,12 @@ int wtcdb_test_tools_output_initialize(
 	libcerror_error_t *error = NULL;
 	int result               = 0;
 
+#if defined( HAVE_WTCDB_TEST_FUNCTION_HOOKS )
+	int test_number          = 0;
+#endif
+
+	/* Test regular cases
+	 */
 	result = wtcdbtools_output_initialize(
 	          _IONBF,
 	          &error );
@@ -61,6 +69,57 @@ int wtcdb_test_tools_output_initialize(
 	 "error",
 	 error );
 
+	/* Test error cases
+	 */
+	result = wtcdbtools_output_initialize(
+	          -1,
+	          &error );
+
+	WTCDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	WTCDB_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+#if defined( HAVE_WTCDB_TEST_FUNCTION_HOOKS )
+
+	for( test_number = 0;
+	     test_number < 2;
+	     test_number++ )
+	{
+		wtcdb_test_setvbuf_attempts_before_fail = test_number;
+
+		result = wtcdbtools_output_initialize(
+		          _IONBF,
+		          &error );
+
+		if( wtcdb_test_setvbuf_attempts_before_fail != -1 )
+		{
+			wtcdb_test_setvbuf_attempts_before_fail = -1;
+		}
+		else
+		{
+			WTCDB_TEST_ASSERT_EQUAL_INT(
+			 "result",
+			 result,
+			 -1 );
+
+			WTCDB_TEST_ASSERT_IS_NOT_NULL(
+			 "error",
+			 error );
+
+			libcerror_error_free(
+			 &error );
+		}
+	}
+#endif /* defined( HAVE_WTCDB_TEST_FUNCTION_HOOKS ) */
+
 	return( 1 );
 
 on_error:
@@ -69,6 +128,262 @@ on_error:
 		libcerror_error_free(
 		 &error );
 	}
+	return( 0 );
+}
+
+/* Tests the wtcdbtools_output_copyright_fprint function
+ * Returns 1 if successful or 0 if not
+ */
+int wtcdb_test_tools_output_copyright_fprint(
+     void )
+{
+	char buffer[ 512 ];
+
+	FILE *file_stream = NULL;
+	size_t read_count = 0;
+	int result        = 0;
+
+	/* Test error cases
+	 */
+	wtcdbtools_output_copyright_fprint(
+	 NULL );
+
+	/* Test printing the copyright information
+	 */
+	file_stream = file_stream_open(
+	               "wtcdb_test_tools_output.log",
+	               FILE_STREAM_OPEN_WRITE );
+
+	WTCDB_TEST_ASSERT_IS_NOT_NULL(
+	 "file_stream",
+	 file_stream );
+
+	wtcdbtools_output_copyright_fprint(
+	 file_stream );
+
+	result = file_stream_close(
+	          file_stream );
+
+	file_stream = NULL;
+
+	WTCDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	file_stream = file_stream_open(
+	               "wtcdb_test_tools_output.log",
+	               FILE_STREAM_OPEN_READ );
+
+	WTCDB_TEST_ASSERT_IS_NOT_NULL(
+	 "file_stream",
+	 file_stream );
+
+	read_count = file_stream_read(
+	              file_stream,
+	              buffer,
+	              sizeof( buffer ) );
+
+	WTCDB_TEST_ASSERT_GREATER_THAN_INT(
+	 "read_count",
+	 (int) read_count,
+	 0 );
+
+	result = file_stream_close(
+	          file_stream );
+
+	file_stream = NULL;
+
+	WTCDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	remove(
+	 "wtcdb_test_tools_output.log" );
+
+	return( 1 );
+
+on_error:
+	if( file_stream != NULL )
+	{
+		file_stream_close(
+		 file_stream );
+	}
+	remove(
+	 "wtcdb_test_tools_output.log" );
+
+	return( 0 );
+}
+
+/* Tests the wtcdbtools_output_version_fprint and wtcdbtools_output_version_detailed_fprint functions
+ * Returns 1 if successful or 0 if not
+ */
+int wtcdb_test_tools_output_version_fprint(
+     void )
+{
+	char buffer[ 512 ];
+
+	FILE *file_stream = NULL;
+	size_t read_count = 0;
+	int result        = 0;
+
+	/* Test error cases
+	 */
+	wtcdbtools_output_version_fprint(
+	 NULL,
+	 "wtcdbtest" );
+
+	wtcdbtools_output_version_fprint(
+	 stdout,
+	 NULL );
+
+	wtcdbtools_output_version_detailed_fprint(
+	 NULL,
+	 "wtcdbtest" );
+
+	wtcdbtools_output_version_detailed_fprint(
+	 stdout,
+	 NULL );
+
+	/* Test printing the version information
+	 */
+	file_stream = file_stream_open(
+	               "wtcdb_test_tools_output.log",
+	               FILE_STREAM_OPEN_WRITE );
+
+	WTCDB_TEST_ASSERT_IS_NOT_NULL(
+	 "file_stream",
+	 file_stream );
+
+	wtcdbtools_output_version_fprint(
+	 file_stream,
+	 "wtcdbtest" );
+
+	result = file_stream_close(
+	          file_stream );
+
+	file_stream = NULL;
+
+	WTCDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	file_stream = file_stream_open(
+	               "wtcdb_test_tools_output.log",
+	               FILE_STREAM_OPEN_READ );
+
+	WTCDB_TEST_ASSERT_IS_NOT_NULL(
+	 "file_stream",
+	 file_stream );
+
+	read_count = file_stream_read(
+	              file_stream,
+	              buffer,
+	              sizeof( buffer ) );
+
+	WTCDB_TEST_ASSERT_GREATER_THAN_INT(
+	 "read_count",
+	 (int) read_count,
+	 0 );
+
+	result = narrow_string_compare(
+	          buffer,
+	          "wtcdbtest",
+	          9 );
+
+	WTCDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	result = file_stream_close(
+	          file_stream );
+
+	file_stream = NULL;
+
+	WTCDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	/* Test printing the detailed version information
+	 */
+	file_stream = file_stream_open(
+	               "wtcdb_test_tools_output.log",
+	               FILE_STREAM_OPEN_WRITE );
+
+	WTCDB_TEST_ASSERT_IS_NOT_NULL(
+	 "file_stream",
+	 file_stream );
+
+	wtcdbtools_output_version_detailed_fprint(
+	 file_stream,
+	 "wtcdbtest" );
+
+	result = file_stream_close(
+	          file_stream );
+
+	file_stream = NULL;
+
+	WTCDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	file_stream = file_stream_open(
+	               "wtcdb_test_tools_output.log",
+	               FILE_STREAM_OPEN_READ );
+
+	WTCDB_TEST_ASSERT_IS_NOT_NULL(
+	 "file_stream",
+	 file_stream );
+
+	read_count = file_stream_read(
+	              file_stream,
+	              buffer,
+	              sizeof( buffer ) );
+
+	WTCDB_TEST_ASSERT_GREATER_THAN_INT(
+	 "read_count",
+	 (int) read_count,
+	 0 );
+
+	result = narrow_string_compare(
+	          buffer,
+	          "wtcdbtest",
+	          9 );
+
+	WTCDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	result = file_stream_close(
+	          file_stream );
+
+	file_stream = NULL;
+
+	WTCDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	remove(
+	 "wtcdb_test_tools_output.log" );
+
+	return( 1 );
+
+on_error:
+	if( file_stream != NULL )
+	{
+		file_stream_close(
+		 file_stream );
+	}
+	remove(
+	 "wtcdb_test_tools_output.log" );
+
 	return( 0 );
 }
 
@@ -89,20 +404,18 @@ int main(
 
 	WTCDB_TEST_RUN(
 	 "wtcdbtools_output_initialize",
-	 wtcdb_test_tools_output_initialize )
+	 wtcdb_test_tools_output_initialize );
 
-	/* TODO add tests for wtcdbtools_output_copyright_fprint
-	 */
+	WTCDB_TEST_RUN(
+	 "wtcdbtools_output_copyright_fprint",
+	 wtcdb_test_tools_output_copyright_fprint );
 
-	/* TODO add tests for wtcdbtools_output_version_fprint
-	 */
-
-	/* TODO add tests for wtcdbtools_output_version_detailed_fprint
-	 */
+	WTCDB_TEST_RUN(
+	 "wtcdbtools_output_version_fprint",
+	 wtcdb_test_tools_output_version_fprint );
 
 	return( EXIT_SUCCESS );
 
 on_error:
 	return( EXIT_FAILURE );
 }
-

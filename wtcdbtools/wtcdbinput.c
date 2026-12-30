@@ -268,6 +268,22 @@ int wtcdbinput_determine_ascii_codepage(
 					*ascii_codepage = LIBWTCDB_CODEPAGE_WINDOWS_936;
 					result          = 1;
 				}
+				else if( system_string_compare(
+				          &( string[ 8 ] ),
+				          _SYSTEM_STRING( "949" ),
+				          3 ) == 0 )
+				{
+					*ascii_codepage = LIBWTCDB_CODEPAGE_WINDOWS_949;
+					result          = 1;
+				}
+				else if( system_string_compare(
+				          &( string[ 8 ] ),
+				          _SYSTEM_STRING( "950" ),
+				          3 ) == 0 )
+				{
+					*ascii_codepage = LIBWTCDB_CODEPAGE_WINDOWS_950;
+					result          = 1;
+				}
 			}
 			else if( string_length == 12 )
 			{
@@ -293,14 +309,6 @@ int wtcdbinput_determine_ascii_codepage(
 				          4 ) == 0 )
 				{
 					*ascii_codepage = LIBWTCDB_CODEPAGE_WINDOWS_1252;
-					result          = 1;
-				}
-				else if( system_string_compare(
-				          &( string[ 8 ] ),
-				          _SYSTEM_STRING( "1253" ),
-				          4 ) == 0 )
-				{
-					*ascii_codepage = LIBWTCDB_CODEPAGE_WINDOWS_1253;
 					result          = 1;
 				}
 				else if( system_string_compare(

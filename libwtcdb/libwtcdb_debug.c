@@ -236,7 +236,7 @@ int libwtcdb_debug_print_utf16_string_value(
 		goto on_error;
 	}
 	libcnotify_printf(
-	 "%s: %s: %s\n",
+	 "%s: %s: %" PRIs_SYSTEM "\n",
 	 function_name,
 	 value_name,
 	 string );
@@ -321,8 +321,8 @@ int libwtcdb_debug_print_read_offsets(
 		 "%08" PRIi64 " ( 0x%08" PRIx64 " ) - %08" PRIi64 " ( 0x%08" PRIx64 " ) size: %" PRIu64 "\n",
 		 offset,
 		 offset,
-		 offset + size,
-		 offset + size,
+		 offset + (off64_t) size,
+		 offset + (off64_t) size,
 		 size );
 	}
 	libcnotify_printf(

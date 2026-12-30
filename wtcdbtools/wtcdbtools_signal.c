@@ -42,8 +42,6 @@ void (*wtcdbtools_signal_signal_handler)( wtcdbtools_signal_t ) = NULL;
 BOOL WINAPI wtcdbtools_signal_handler(
              wtcdbtools_signal_t signal )
 {
-	static char *function = "wtcdbtools_signal_handler";
-
 	switch( signal )
 	{
 		/* use Ctrl+C or Ctrl+Break to simulate SERVICE_CONTROL_STOP in debug mode

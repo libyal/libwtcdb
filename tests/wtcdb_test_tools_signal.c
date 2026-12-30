@@ -27,6 +27,7 @@
 #include <stdlib.h>
 #endif
 
+#include "wtcdb_test_function_hooks.h"
 #include "wtcdb_test_libcerror.h"
 #include "wtcdb_test_macros.h"
 #include "wtcdb_test_unused.h"
@@ -124,6 +125,35 @@ int wtcdb_test_tools_signal_attach(
 	libcerror_error_free(
 	 &error );
 
+#if !defined( WINAPI ) && defined( HAVE_WTCDB_TEST_FUNCTION_HOOKS )
+	/* Test error cases with the signal function failing
+	 */
+	wtcdb_test_signal_attempts_before_fail = 0;
+
+	result = wtcdbtools_signal_attach(
+	          wtcdb_test_tools_signal_handler_function,
+	          &error );
+
+	if( wtcdb_test_signal_attempts_before_fail != -1 )
+	{
+		wtcdb_test_signal_attempts_before_fail = -1;
+	}
+	else
+	{
+		WTCDB_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 -1 );
+
+		WTCDB_TEST_ASSERT_IS_NOT_NULL(
+		 "error",
+		 error );
+
+		libcerror_error_free(
+		 &error );
+	}
+#endif /* !defined( WINAPI ) && defined( HAVE_WTCDB_TEST_FUNCTION_HOOKS ) */
+
 	return( 1 );
 
 on_error:
@@ -157,6 +187,47 @@ int wtcdb_test_tools_signal_detach(
 	WTCDB_TEST_ASSERT_IS_NULL(
 	 "error",
 	 error );
+
+#if !defined( WINAPI ) && defined( HAVE_WTCDB_TEST_FUNCTION_HOOKS )
+	/* Test error cases with the signal function failing
+	 */
+	wtcdb_test_signal_attempts_before_fail = 0;
+
+	result = wtcdbtools_signal_detach(
+	          &error );
+
+	if( wtcdb_test_signal_attempts_before_fail != -1 )
+	{
+		wtcdb_test_signal_attempts_before_fail = -1;
+	}
+	else
+	{
+		WTCDB_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 -1 );
+
+		WTCDB_TEST_ASSERT_IS_NOT_NULL(
+		 "error",
+		 error );
+
+		libcerror_error_free(
+		 &error );
+	}
+	/* Restore the default signal handler
+	 */
+	result = wtcdbtools_signal_detach(
+	          &error );
+
+	WTCDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	WTCDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+#endif /* !defined( WINAPI ) && defined( HAVE_WTCDB_TEST_FUNCTION_HOOKS ) */
 
 	return( 1 );
 

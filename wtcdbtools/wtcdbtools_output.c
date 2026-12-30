@@ -138,7 +138,7 @@ void wtcdbtools_output_version_fprint(
 	fprintf(
 	 stream,
 	 "%s %s\n\n",
-         program,
+	 program,
 	 LIBWTCDB_VERSION_STRING );
 }
 
@@ -159,7 +159,7 @@ void wtcdbtools_output_version_detailed_fprint(
 	fprintf(
 	 stream,
 	 "%s %s (libwtcdb %s",
-         program,
+	 program,
 	 LIBWTCDB_VERSION_STRING,
 	 LIBWTCDB_VERSION_STRING );
 
